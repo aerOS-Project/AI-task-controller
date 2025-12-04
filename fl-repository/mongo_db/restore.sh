@@ -1,0 +1,1 @@
+mongorestore --archive=db.dump

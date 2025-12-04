@@ -1,0 +1,84 @@
+nameOverride: ""
+fullnameOverride: ""
+componentNodeSelector: {}
+
+# Component flrepository values
+flrepository:
+  tier: external
+  image:
+    repository: yourRepository
+    pullPolicy: IfNotPresent
+    tag: ""
+
+  replicaCount: 1
+  service:
+    type: NodePort
+    nodePort: ""
+    port: 80
+    targetPort: 80
+    containerPort: 80
+    protocol: TCP
+
+  resources: {}
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 80
+
+  podSecurityContext: {}
+
+  securityContext: {}
+
+  envVars:
+    exampleEnvVar: exampleValue
+
+
+  imagePullSecrets: []
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# Component repositorydb values
+repositorydb:
+  tier: internal
+  image:
+    repository: yourRepository
+    pullPolicy: IfNotPresent
+    tag: ""
+
+  replicaCount: 1
+  service:
+    type: NodePort
+    nodePort: ""
+    port: 80
+    targetPort: 80
+    containerPort: 80
+    protocol: TCP
+
+  resources: {}
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 80
+
+  podSecurityContext: {}
+
+  securityContext: {}
+
+  envVars:
+    exampleEnvVar: exampleValue
+
+  persistence:
+    accessModes:
+      - ReadWriteOnce
+    size: 50Mi
+
+  imagePullSecrets: []
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+

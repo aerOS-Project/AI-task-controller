@@ -1,0 +1,54 @@
+#
+nameOverride: ""
+# String to fully override component.fullname template
+fullnameOverride: ""
+# Deploy all the components in the same node
+componentNodeSelector: {}
+
+# Component trainingmain values
+trainingmain:
+  tier: external
+  image:
+    repository: aeros/fl_training_collector
+    pullPolicy: Always
+    # Overrides the image tag whose default is the chart appVersion.
+    tag: "latest"
+
+  replicaCount: 1
+  service:
+    type: NodePort
+    nodePort: "30800"
+    port: 8000
+    targetPort: 8000
+    containerPort: 8000
+    protocol: TCP
+
+  service2:
+    type: NodePort
+    nodePort: "30808"
+    port: 8080
+    targetPort: 8080
+    containerPort: 8080
+
+  resources: {}
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 80
+
+  podSecurityContext: {}
+    # fsGroup: 2000
+
+  securityContext: {}
+
+  envVars:
+    exampleEnvVar: exampleValue
+
+
+  imagePullSecrets: []
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+

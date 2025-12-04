@@ -1,0 +1,17 @@
+{{- if .Values.globalService }}
+apiVersion: aeros.eu/v1
+kind: MultiClusterService
+metadata:
+  name: {{ include "orchestrator.fullname" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  annotations:
+    io.cilium/global-service: "true"
+  labels:
+    {{- include "orchestrator.labels" . | nindent 4 }}
+spec:
+  ports:
+    - name: port1
+      port: {{ .Values.orchestrator.service.ports.port1.port }}
+      targetPort: {{ .Values.orchestrator.service.ports.port1.targetPort }}
+      protocol: {{ .Values.orchestrator.service.ports.port1.protocol }}
+{{- end }}

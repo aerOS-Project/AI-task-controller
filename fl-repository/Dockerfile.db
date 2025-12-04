@@ -1,0 +1,13 @@
+# Argument used to control if database dump should be created or not
+ARG DUMP=no_dump
+
+FROM docker.io/bitnami/mongodb:6.0 AS database_no_dump
+ARG CACHEBUST=1
+ONBUILD RUN echo "Running database without pre-defined dump."
+
+FROM docker.io/bitnami/mongodb:6.0 AS database_dump
+ONBUILD COPY mongo_db/db.dump /db.dump
+ONBUILD COPY mongo_db/restore.sh /docker-entrypoint-initdb.d/restore.sh
+
+FROM database_$DUMP
+ARG DUMP

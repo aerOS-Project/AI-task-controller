@@ -1,0 +1,50 @@
+nameOverride: ""
+fullnameOverride: ""
+componentNodeSelector: {}
+
+# Component trainingmain values
+trainingmain:
+  tier: external
+  image:
+    repository: yourRepository
+    pullPolicy: IfNotPresent
+    tag: ""
+
+  replicaCount: 1
+  service:
+    type: NodePort
+    nodePort: ""
+    port: 80
+    targetPort: 80
+    containerPort: 80
+    protocol: TCP
+
+  service2:
+    type: NodePort
+    nodePort: ""
+    port: 80
+    targetPort: 80
+    containerPort: 80
+    protocol: TCP
+
+  resources: {}
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 80
+
+  podSecurityContext: {}
+
+  securityContext: {}
+
+  envVars:
+    exampleEnvVar: exampleValue
+
+
+  imagePullSecrets: []
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+

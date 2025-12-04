@@ -1,0 +1,82 @@
+# Default values for component.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# String to partially override component.fullname template (will maintain the release name)
+nameOverride: ""
+# String to fully override component.fullname template
+fullnameOverride: ""
+# Deploy all the components in the same node
+componentNodeSelector: {}
+
+# Component trainingmain values
+trainingmain:
+  tier: external
+  image:
+    repository: ai-task-controller/trainingcollector
+    pullPolicy: Always
+    # Overrides the image tag whose default is the chart appVersion.
+    tag: "latest"
+
+  replicaCount: 1
+  service:
+    type: NodePort
+    nodePort: "30800"
+    port: 8000
+    targetPort: 8000
+    containerPort: 8000
+    protocol: TCP
+
+  service2:
+    type: NodePort
+    nodePort: "30808"
+    port: 8080
+    targetPort: 8080
+    containerPort: 8080
+
+  # Configmap Values
+  envVars:
+    SERVER_ADDRESS: "localhost"
+    HOST: "0.0.0.0"
+    PORT: "8000"
+    FEDERATED_PORT: "8080"
+    REPOSITORY_ADDRESS: "http://flrepositorylocaldb-flrepositorydb-flrepositor:9012"
+    ORCHESTRATOR_ADDRESS: "http://fl-orchestrator-app:5000"
+    JSON_FILE: "jobs.json"
+    HM_SECRET_FILE: "secret.txt"
+    HM_PUBLIC_FILE: "public.txt"
+      
+  # The specification of the resources is needed for the proper functioning
+  resources: {}
+    # limits:
+    #   cpu: 100m
+    #   memory: 128Mi
+    # requests:
+    #   cpu: 100m
+    #   memory: 128Mi
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 80
+    # targetMemoryUtilizationPercentage: 80
+
+  podSecurityContext: {}
+    # fsGroup: 2000
+
+  securityContext: {}
+    # capabilities:
+    #   drop:
+    #   - ALL
+    # readOnlyRootFilesystem: true
+    # runAsNonRoot: true
+    # runAsUser: 1000
+
+
+
+  imagePullSecrets: []
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
